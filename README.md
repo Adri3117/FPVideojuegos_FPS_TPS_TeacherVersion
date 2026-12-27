@@ -72,6 +72,16 @@ The project is built in small steps. Each step has a **detailed tutorial** in th
 | 9 – Player Crouch | Press **Left Ctrl** to crouch and again to stand up. Two **Mixamo** animations (crouch idle and crouch walk) imported as **Humanoid** clips (loop, root motion *Bake Into Pose*) and mixed in a new **Blend Tree** state of the Animator Controller, with a `Crouch` **bool** parameter. The **CharacterController** gets shorter (`height` and `center`), the camera goes down in both views and the player is slower. **`Physics.CheckCapsule`** stops the player from standing up under a low ceiling, and jumping stands it up first. | [Step 9](Docs/Tutorial_FPS_TPS_Step9_Player_Crouch.md) |
 | 10 – Player Health and Enemy Shoot | The robots stop at 7 m and throw a slow **glowing ball** (prefab with a **Rigidbody** velocity and a **trigger** collider, `Instantiate`) every second when they can see the player (**`Physics.Linecast`**); the player can dodge it or **shoot it** (a `Hitbox` on a layer that collides with nothing in the **Layer Collision Matrix**). The player has **3 lives** (icons at the bottom left, C# event); every hit takes one, flashes the screen red and **shakes the camera** (**Cinemachine Impulse**). With no lives left, a **Game Over** panel with a **Play Again** button (`Time.timeScale`, `SceneManager.LoadScene`). | [Step 10](Docs/Tutorial_FPS_TPS_Step10_Player_Health_Enemy_Shoot.md) |
 | 11 – Hit Effects | Every shot throws **sparks** at the hit point, oriented with the surface **normal**; the robots **explode** (fire, glowing rubble and smoke) with a **Dissipating** Cinemachine Impulse camera shake, and the enemy ball bursts in fire. Our own copies of **Simple FX** effects with URP particle materials, **Scaling Mode: Hierarchy**, and a small **`OneShotEffect`** script that destroys each effect when it ends. | [Step 11](Docs/Tutorial_FPS_TPS_Step11_Hit_Effects.md) |
+| 12 – Ammo, Power-ups, Spawn Gate and Win | **Ammo** for each weapon type with its own max, **ammo** and **health** power-ups, an **Enemy Spawn Gate** that creates 10 robots, and a **You Win** screen when all of them are destroyed. | [Step 12](Docs/Tutorial_FPS_TPS_Step12_Ammo_PowerUps_SpawnGate_Win.md) |
+
+## Step 12 Changes
+
+1. **Ammo:** each weapon type has its own bullets and limit (Pistol 30, Machine Gun 100, Sniper 10). With no bullets it does not shoot.
+2. **Power-ups:** **Ammo** refills the weapon in the hand and **Health** gives one life back, never over the max. They respawn after 15 s.
+3. **Enemy Spawn Gate:** creates 10 enemies in total, with at most 3 alive at the same time.
+4. **Win Game:** destroy the 10 enemies to see the **You Win** screen, with a Play Again button.
+
+To set up the scene, run **Tools > FPS TPS > Step 12** in the Unity Editor.
 
 ## Roadmap
 
@@ -90,7 +100,7 @@ A tentative plan of the upcoming steps (it may change as we go):
 - [x] Step 10 – Player health (lives, camera shake, Game Over) and enemies attacking the player
 - [x] Step 11 – Hit effects (impact sparks, robot explosion, ball burst)
 - [ ] Aiming in third person and strafe animations
-- [ ] HUD: ammo and health
+- [x] Step 12 – Ammo, ammo and health power-ups, enemy spawn gate and win condition
 - [ ] Audio and visual effects
 - [ ] Game loop: menus, win and lose conditions
 

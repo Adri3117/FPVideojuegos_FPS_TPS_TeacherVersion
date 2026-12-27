@@ -22,6 +22,8 @@ public class PlayerLivesDisplay : MonoBehaviour
     [Tooltip("Seconds the red image takes to fade out")]
     [SerializeField] private float flashFadeTime = 0.4f;
 
+    private int shownLives;
+
     private void OnEnable()
     {
         playerHealth.LivesChanged += OnLivesChanged;
@@ -51,12 +53,19 @@ public class PlayerLivesDisplay : MonoBehaviour
 
     private void OnLivesChanged(int lives)
     {
+        // The red flash only when we lose lives, not when a health power-up gives them back.
+        if (lives < shownLives)
+        {
+            SetFlashAlpha(flashAlpha);
+        }
+
         ShowLives(lives);
-        SetFlashAlpha(flashAlpha);
     }
 
     private void ShowLives(int lives)
     {
+        shownLives = lives;
+
         for (int i = 0; i < lifeIcons.Length; i++)
         {
             // enabled = false hides the Image, but keeps its place in the layout.

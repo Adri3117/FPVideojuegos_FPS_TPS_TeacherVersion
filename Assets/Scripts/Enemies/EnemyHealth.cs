@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -13,6 +14,11 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private GameObject deathEffect;
 
     private int currentHealth;
+
+    /// <summary>
+    /// Called once, when the enemy is destroyed by damage.
+    /// </summary>
+    public event Action Died;
 
     private void Awake()
     {
@@ -46,6 +52,7 @@ public class EnemyHealth : MonoBehaviour
             Instantiate(deathEffect, GetCenter(), Quaternion.identity);
         }
 
+        Died?.Invoke();
         Destroy(gameObject);
     }
 

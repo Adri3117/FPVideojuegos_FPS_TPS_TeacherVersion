@@ -43,6 +43,12 @@ public class WeaponSO : ScriptableObject
     [Tooltip("Max distance (m) a shot can reach")]
     [SerializeField] private float range = 100f;
 
+    [Header("Ammo")]
+    [Tooltip("Max bullets the player can carry for this weapon (the player starts with this amount)")]
+    [SerializeField] private int maxAmmo = 30;
+    [Tooltip("Bullets given by one ammo power-up")]
+    [SerializeField] private int ammoPerPickup = 12;
+
     [Header("Zoom")]
     [Tooltip("Can the player zoom with this weapon (right mouse button held)?")]
     [SerializeField] private bool canZoom = true;
@@ -76,6 +82,8 @@ public class WeaponSO : ScriptableObject
     public float FireRate => fireRate;
     public bool IsAutomatic => isAutomatic;
     public float Range => range;
+    public int MaxAmmo => maxAmmo;
+    public int AmmoPerPickup => ammoPerPickup;
     public bool CanZoom => canZoom;
     public float ZoomFieldOfView => zoomFieldOfView;
     public float ZoomSensitivity => zoomSensitivity;

@@ -33,8 +33,15 @@ public class Weapon : MonoBehaviour
     private WeaponModel firstPersonModel;
     private WeaponModel thirdPersonModel;
 
+    private PlayerAmmo ammo;
+
     // Time.time when the weapon can shoot again (fire rate).
     private float nextShotTime;
+
+    private void Awake()
+    {
+        ammo = GetComponent<PlayerAmmo>();
+    }
 
     private void OnEnable()
     {
@@ -70,6 +77,12 @@ public class Weapon : MonoBehaviour
 
         // Fire rate: after a shot we wait 1 / fireRate seconds. With 10 shots per second, 0.1 s.
         if (!wantsToShoot || Time.time < nextShotTime)
+        {
+            return;
+        }
+
+        // No bullets, no shot. TryUse takes one bullet when there is one.
+        if (!ammo.TryUse(currentWeapon))
         {
             return;
         }

@@ -27,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private GameOverScreen gameOverScreen;
 
     private int currentLives;
+    private bool isGameOver;
 
     /// <summary>
     /// Called when the lives change. The parameter is the number of lives left.
@@ -49,7 +50,7 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(int amount)
     {
         // A dead player can not be hurt again (balls still flying when the player dies).
-        if (IsDead)
+        if (isGameOver)
         {
             return;
         }
@@ -66,8 +67,38 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gives lives back (health power-up). Returns false when nothing changes, so the pickup stays in the level.
+    /// </summary>
+    public bool TryHeal(int amount)
+    {
+        if (isGameOver || currentLives >= startingLives)
+        {
+            return false;
+        }
+
+        currentLives = Mathf.Min(currentLives + amount, startingLives);
+        LivesChanged?.Invoke(currentLives);
+        return true;
+    }
+
     private void Die()
     {
+        EndGame(gameOverScreen);
+    }
+
+    /// <summary>
+    /// Stops the player and shows the final screen (Game Over or You Win). Only the first call counts.
+    /// </summary>
+    public void EndGame(GameOverScreen screen)
+    {
+        if (isGameOver)
+        {
+            return;
+        }
+
+        isGameOver = true;
+
         // Disabling a script stops its Update, and OnDisable turns off its input actions:
         // the player can not move, look around, shoot, zoom, crouch or change the weapon.
         foreach (Behaviour behaviour in disableOnDeath)
@@ -78,6 +109,6 @@ public class PlayerHealth : MonoBehaviour
         // The Animator keeps the last Speed value: set it to 0, so the character does not walk in place.
         GetComponent<Animator>().SetFloat("Speed", 0f);
 
-        gameOverScreen.Show();
+        screen.Show();
     }
 }
