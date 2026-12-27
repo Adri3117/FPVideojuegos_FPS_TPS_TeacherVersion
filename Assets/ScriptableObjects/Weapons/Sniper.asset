@@ -17,6 +17,8 @@ MonoBehaviour:
   fireRate: 1
   isAutomatic: 0
   range: 200
+  maxAmmo: 10
+  ammoPerPickup: 4
   canZoom: 1
   zoomFieldOfView: 10
   zoomSensitivity: 0.3
