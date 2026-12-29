@@ -173,7 +173,7 @@ MonoBehaviour:
   maxAttackAngle: 20
   sightBlockingLayers:
     serializedVersion: 2
-    m_Bits: 4294965499
+    m_Bits: 51
 --- !u!1 &8254389032849653221
 GameObject:
   m_ObjectHideFlags: 0
